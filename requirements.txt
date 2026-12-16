@@ -1,8 +1,6 @@
 streamlit
-gensim
-scikit-learn
+networkx
 pandas
-numpy
 requests
-trafilatura
 beautifulsoup4
+streamlit-agraph
