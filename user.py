@@ -1,4 +1,3 @@
-
 import streamlit as st
 import networkx as nx
 import pandas as pd
@@ -100,7 +99,7 @@ def crawl_website(start_url, max_pages, max_depth, delay):
                     "Title": "-",
                     "Depth": depth,
                     "Total Links": 0,
-                    "Status": status
+                    "Status": str(status)
                 })
 
                 continue
@@ -164,7 +163,7 @@ def crawl_website(start_url, max_pages, max_depth, delay):
                 "Title": title,
                 "Depth": depth,
                 "Total Links": len(links),
-                "Status": status
+                "Status": str(status)
             })
 
             time.sleep(delay)
@@ -334,7 +333,7 @@ def show_node_details(graph, pagerank, selected_node):
 
             st.dataframe(
                 df_incoming,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -356,7 +355,7 @@ def show_node_details(graph, pagerank, selected_node):
 
             st.dataframe(
                 df_outgoing,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -558,9 +557,13 @@ if "graph" in st.session_state:
         ranking,
         start=1
     ):
+        page_title = graph.nodes.get(url, {}).get("title") if hasattr(graph, "nodes") else None
+        if not page_title:
+            page_title = "-"
 
         ranking_data.append({
             "Rank": rank,
+            "Nama Halaman": page_title,
             "URL": url,
             "PageRank": score,
             "In-Degree": graph.in_degree(url),
@@ -571,7 +574,7 @@ if "graph" in st.session_state:
 
     st.dataframe(
         df_ranking.head(10),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -587,7 +590,7 @@ if "graph" in st.session_state:
 
     st.dataframe(
         df_results,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -612,7 +615,7 @@ if "graph" in st.session_state:
 
     st.dataframe(
         df_edges,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
